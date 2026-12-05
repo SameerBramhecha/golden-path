@@ -3,10 +3,7 @@
 import { readFileSync } from "node:fs";
 import { Command } from "commander";
 
-import {
-  GoldenPathError,
-  PRODUCT_NAME
-} from "@golden-path/core";
+import { GoldenPathError, PRODUCT_NAME } from "@golden-path/core";
 
 interface PackageMetadata {
   version?: unknown;
@@ -20,9 +17,7 @@ function getCliVersion(): string {
   try {
     const packageJsonUrl = new URL("../package.json", import.meta.url);
 
-    const metadata = JSON.parse(
-      readFileSync(packageJsonUrl, "utf8")
-    ) as PackageMetadata;
+    const metadata = JSON.parse(readFileSync(packageJsonUrl, "utf8")) as PackageMetadata;
 
     if (typeof metadata.version !== "string") {
       throw new Error("Package version is missing or invalid.");
@@ -36,7 +31,7 @@ function getCliVersion(): string {
 
     throw new GoldenPathError(
       "CLI_METADATA_READ_FAILED",
-      "Unable to read Golden Path CLI version."
+      "Unable to read Golden Path CLI version.",
     );
   }
 }
@@ -45,14 +40,8 @@ const program = new Command();
 
 program
   .name("golden-path")
-  .description(
-    `${PRODUCT_NAME} CLI for building and deploying applications.`
-  )
-  .version(
-    getCliVersion(),
-    "-V, --version",
-    "Display the CLI version."
-  )
+  .description(`${PRODUCT_NAME} CLI for building and deploying applications.`)
+  .version(getCliVersion(), "-V, --version", "Display the CLI version.")
   .showHelpAfterError();
 
 program.parse(process.argv);

@@ -14,11 +14,13 @@ Use TypeScript and Node.js for the initial CLI and shared core. Use npm workspac
 ## Consequences
 
 Positive:
+
 - One primary language for the CLI, core, and VS Code extension.
 - Shared types and workflow logic.
 - Familiar Node.js ecosystem and straightforward local development.
 
 Trade-offs:
+
 - Runtime and package-manager compatibility must be managed.
 - Process execution and filesystem access need careful input validation and platform-aware tests.
 - Package boundaries should emerge from real responsibilities, not be created speculatively.

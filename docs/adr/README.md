@@ -3,6 +3,7 @@
 Record significant architecture and technology decisions here.
 
 Use sequential filenames such as `0001-short-title.md`. Each record should include:
+
 - Status (Proposed, Accepted, Superseded, or Rejected)
 - Date
 - Context

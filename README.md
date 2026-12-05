@@ -30,15 +30,15 @@ Java (Maven/Gradle), .NET, React, Node.js, and Python.
 
 ## Roadmap
 
-| Milestone | Focus |
-|---|---|
-| M0 | Project foundation |
-| M1 | Application detection and containerization |
-| M2 | Local image build and registry publishing |
-| M3 | CLI workflows |
-| M4 | Local deployment, GitOps proof of concept, and VS Code |
-| M5 | Ephemeral cloud infrastructure and deployment |
-| M6 | Security and maturity |
+| Milestone | Focus                                                  |
+| --------- | ------------------------------------------------------ |
+| M0        | Project foundation                                     |
+| M1        | Application detection and containerization             |
+| M2        | Local image build and registry publishing              |
+| M3        | CLI workflows                                          |
+| M4        | Local deployment, GitOps proof of concept, and VS Code |
+| M5        | Ephemeral cloud infrastructure and deployment          |
+| M6        | Security and maturity                                  |
 
 See [the project plan](docs/roadmap/PROJECT_PLAN.md).
 

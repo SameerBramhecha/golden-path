@@ -50,6 +50,7 @@ The CLI should own terminal interaction and argument parsing. The core should ow
 ## External processes
 
 Interactions with Docker, Terraform, Git, and other command-line tools should be isolated behind adapters. Adapters should:
+
 - validate inputs before invocation;
 - avoid shell-string interpolation where argument arrays are available;
 - capture exit codes and useful output;

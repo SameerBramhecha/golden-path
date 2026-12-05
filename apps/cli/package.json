@@ -12,7 +12,6 @@
   },
   "scripts": {
     "build": "tsc -b",
-    "clean": "tsc -b --clean",
-    "test": "node --test"
+    "clean": "tsc -b --clean"
   }
 }
