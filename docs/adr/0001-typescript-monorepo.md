@@ -11,6 +11,12 @@ Golden Path needs a CLI first and a VS Code extension later. Both interfaces mus
 
 Use TypeScript and Node.js for the initial CLI and shared core. Use npm workspaces to manage the monorepo. Start with only the CLI app and core/shared packages that have immediate implementation needs.
 
+The project requires Node.js 24 or later. Node.js 26 is the preferred
+development version, recorded in `.nvmrc`.
+
+Use npm workspaces and commit `package-lock.json` so clean installations
+can be reproduced using `npm ci`.
+
 ## Consequences
 
 Positive:
