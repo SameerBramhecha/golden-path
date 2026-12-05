@@ -54,22 +54,21 @@ Initially, the VS Code extension should invoke the CLI and consume structured ou
 
 ## Proposed technology choices
 
-| Area                     | Initial direction                                           |
-| ------------------------ | ----------------------------------------------------------- |
-| Language/runtime         | TypeScript / Node.js                                        |
-| CLI                      | Commander.js candidate                                      |
-| Configuration validation | Zod candidate                                               |
-| Editor                   | VS Code Extension API                                       |
-| Build                    | Docker Buildx / BuildKit                                    |
-| Local containers         | Docker Compose                                              |
-| Local Kubernetes         | Select Kind or k3d after a proof of concept                 |
-| Infrastructure as code   | Terraform, invoked as a user-installed executable initially |
-| Registry                 | Docker Hub first                                            |
-| GitOps                   | Evaluate Argo CD and Flux; decision pending                 |
-| Image scanning           | Trivy                                                       |
-| Tests                    | Vitest plus integration tests                               |
-| CI                       | GitHub Actions                                              |
-| License                  | Apache 2.0, subject to dependency/license review            |
+| Area              | Current decision                   |
+| ----------------- | ---------------------------------- |
+| Runtime           | Node.js 24+, preferred 26          |
+| Language          | TypeScript                         |
+| Monorepo          | npm workspaces                     |
+| CLI               | Commander.js — selected            |
+| Tests             | Vitest — selected                  |
+| Linting           | ESLint — selected                  |
+| Formatting        | Prettier — selected                |
+| CI                | GitHub Actions — configured        |
+| Build             | Docker Buildx / BuildKit — planned |
+| Registry          | Docker Hub — initial target        |
+| IaC               | Terraform — selected direction     |
+| GitOps controller | Argo CD / Flux — pending           |
+| Local Kubernetes  | Kind / k3d — pending               |
 
 These are implementation directions, not a commitment to bundle every tool.
 

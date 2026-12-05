@@ -1,70 +1,207 @@
 # Architecture Overview
 
-## Design objective
+## 1. Design objectives
 
-Keep Golden Path local-first, modular, and small enough to maintain as a solo open-source project. The CLI is the first user interface. A VS Code extension will be added later and will reuse the same workflows.
+Golden Path is designed as an open-source, local-first application delivery tool.
 
-## Logical architecture
+The architecture should:
+
+- Support a CLI first and a VS Code extension later.
+- Keep reusable business logic separate from user interfaces.
+- Orchestrate established tools instead of reimplementing them.
+- Avoid unnecessary services and infrastructure.
+- Remain manageable for a small open-source project.
+
+## 2. Current implementation
+
+The current M0 implementation contains two npm workspaces:
 
 ```text
 Developer
-   |
-   +--> CLI (M0–M3)
-   |
-   +--> VS Code extension (M4)
-             |
-             v
-       Golden Path core
-       - configuration
-       - workflow orchestration
-       - validation
-       - state and logging
-             |
-             v
-       Capability modules
-       - application detection
-       - Dockerfile generation
-       - image build
-       - registry
-       - deployment
-       - GitOps
-       - infrastructure
-             |
-             v
-       External tool adapters
-       - Docker / BuildKit
-       - Docker Compose
-       - Kubernetes
-       - Git
-       - Argo CD or Flux
-       - Terraform
-       - container registry
+    |
+    v
+Golden Path CLI
+    |
+    v
+Golden Path Core
 ```
 
-## Initial implementation boundary
+### CLI — `apps/cli`
 
-M0 should introduce only the minimum TypeScript workspace, CLI application, and core package required to prove the architecture. Do not create empty packages for capabilities that are not yet implemented.
+Responsibilities:
 
-The CLI should own terminal interaction and argument parsing. The core should own application workflows and reusable business logic. The CLI must not become the only home for logic that the future editor extension needs.
+- CLI entry point.
+- Argument parsing using Commander.js.
+- Help and version information.
+- Terminal-facing behavior.
 
-## External processes
+Currently implemented commands:
 
-Interactions with Docker, Terraform, Git, and other command-line tools should be isolated behind adapters. Adapters should:
+- `--help`
+- `--version`
 
-- validate inputs before invocation;
-- avoid shell-string interpolation where argument arrays are available;
-- capture exit codes and useful output;
-- support cancellation and timeouts where appropriate;
-- avoid logging credentials or secret values.
+### Core — `packages/core`
 
-## Local-first and state
+Responsibilities:
 
-Normal local workflows should not require a Golden Path-hosted service. Any state initially required should live locally and be documented. Avoid introducing a database, message broker, or remote API in the first milestones.
+- Shared product-level functionality.
+- Reusable domain logic.
+- Common errors and types.
 
-## Deployment model
+Currently implemented exports:
 
-Docker Compose is the simplest local deployment target. Kubernetes workflows are GitOps-capable: desired state is stored in Git and reconciled by a selected controller. Cloud infrastructure is provisioned through Terraform in a later milestone and must have an explicit, verifiable cleanup workflow.
+- `PRODUCT_NAME`
+- `GoldenPathError`
 
-## Evolution
+The core package is intentionally minimal at this stage.
 
-Add modules only when there is a real responsibility and stable boundary. Record meaningful technology and architecture decisions in `docs/adr/`.
+## 3. Target architecture
+
+As functionality grows, the logical architecture is expected to evolve into:
+
+```text
+Developer
+    |
+    +----------------------+
+    |                      |
+    v                      v
+ Golden Path CLI       VS Code Extension
+    |                      |
+    +----------+-----------+
+               |
+               v
+        Golden Path Core
+        - configuration
+        - validation
+        - workflows
+        - state
+        - logging
+               |
+               v
+       Capability Modules
+        - detection
+        - Dockerfile generation
+        - image build
+        - registry
+        - deployment
+        - GitOps
+        - infrastructure
+               |
+               v
+        External Adapters
+        - Docker / BuildKit
+        - Docker Compose
+        - Kubernetes
+        - Git
+        - GitOps controller
+        - Terraform
+        - container registry
+```
+
+This is the target architecture, not the current implementation.
+
+Capability modules should be introduced only when their functionality is implemented and a meaningful module boundary exists.
+
+## 4. Workspace responsibilities
+
+### CLI application
+
+The CLI should own:
+
+- Command registration and argument parsing.
+- Interactive prompts.
+- Human-readable terminal output.
+- Structured output modes.
+- Process exit codes.
+
+It should delegate application workflows to the core.
+
+### Core package
+
+The core should own:
+
+- Application workflows.
+- Configuration validation.
+- Domain models and shared types.
+- Common error handling.
+- Workflow orchestration.
+
+The core should not depend on terminal-specific presentation.
+
+### Future VS Code extension
+
+The extension should reuse the CLI/core functionality.
+
+The initial editor integration is expected to invoke the CLI and consume structured output rather than duplicate business logic.
+
+A separate local service or IPC layer is not required for the initial implementation.
+
+## 5. External tool adapters
+
+Future integrations with Docker, Terraform, Git, Kubernetes, and other external tools should be isolated behind adapters.
+
+Adapters should:
+
+- Validate input before invoking external processes.
+- Prefer argument arrays over shell-string interpolation.
+- Capture process exit codes and useful output.
+- Handle errors and cancellation explicitly.
+- Avoid logging credentials or secret values.
+- Make destructive behavior explicit.
+
+Adapters should expose clear interfaces to the core rather than spreading external tool invocation throughout the application.
+
+## 6. Local-first architecture
+
+Normal local workflows should not require a Golden Path-hosted service.
+
+Avoid introducing a database, message broker, remote API, or microservice architecture unless a concrete requirement justifies it.
+
+Any local state introduced by future capabilities must have a documented lifecycle.
+
+## 7. Deployment architecture
+
+Docker Compose will provide a straightforward local deployment path.
+
+Kubernetes deployments will support GitOps workflows:
+
+1. Build the application image.
+2. Make the image available to the target cluster.
+3. Update Git-managed desired state.
+4. Let the GitOps controller reconcile the cluster.
+5. Display deployment health and synchronization status.
+
+The GitOps controller has not yet been selected.
+
+Terraform will be used for ephemeral cloud infrastructure in a later milestone. Cloud resource creation and destruction must be explicit and verifiable.
+
+## 8. Technology decisions
+
+Accepted initial choices:
+
+- TypeScript and Node.js.
+- npm workspaces.
+- Commander.js for the CLI.
+- Vitest for tests.
+- ESLint for JavaScript/configuration linting.
+- Prettier for formatting.
+- GitHub Actions for CI.
+
+Pending choices include:
+
+- Kind versus k3d.
+- Argo CD versus Flux.
+- Initial cloud provider.
+- Registry credential storage.
+- Future package boundaries.
+
+See `docs/adr/` for recorded decisions.
+
+## 9. Evolution principles
+
+- Introduce abstractions only when they solve a real problem.
+- Keep package boundaries aligned with responsibilities.
+- Avoid duplicating business logic.
+- Prefer existing, maintained tools.
+- Keep local workflows independent of hosted Golden Path infrastructure.
+- Document meaningful architecture changes through ADRs.
