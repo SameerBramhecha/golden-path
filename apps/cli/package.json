@@ -1,14 +1,18 @@
-
 {
   "name": "@golden-path/cli",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "golden-path": "./dist/index.js"
+  },
   "dependencies": {
-    "@golden-path/core": "0.1.0"
+    "@golden-path/core": "0.1.0",
+    "commander": "^15.1.0"
   },
   "scripts": {
     "build": "tsc -b",
-    "clean": "tsc -b --clean"
+    "clean": "tsc -b --clean",
+    "test": "node --test"
   }
 }
