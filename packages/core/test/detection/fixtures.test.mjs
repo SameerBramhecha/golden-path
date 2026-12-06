@@ -37,9 +37,7 @@ describe("Detection fixtures", () => {
     });
 
     // The scanner must leave project files unchanged.
-    expect(await readFile(packageJsonPath, "utf8")).toBe(
-      originalPackageJson,
-    );
+    expect(await readFile(packageJsonPath, "utf8")).toBe(originalPackageJson);
 
     expect(JSON.parse(originalPackageJson).scripts.build).toBe(
       "echo fixture-build-script-must-not-run",

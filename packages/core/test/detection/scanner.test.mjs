@@ -1,14 +1,5 @@
-
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import {
-  chmod,
-  mkdir,
-  mkdtemp,
-  readdir,
-  rm,
-  symlink,
-  writeFile,
-} from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, readdir, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -18,9 +9,7 @@ describe("scanDirectory", () => {
   let rootDirectory;
 
   beforeEach(async () => {
-    rootDirectory = await mkdtemp(
-      join(tmpdir(), "golden-path-detection-"),
-    );
+    rootDirectory = await mkdtemp(join(tmpdir(), "golden-path-detection-"));
   });
 
   afterEach(async () => {
@@ -43,10 +32,7 @@ describe("scanDirectory", () => {
 
     await writeFile(join(rootDirectory, "package.json"), "{}");
     await writeFile(join(rootDirectory, "src", "index.ts"), "");
-    await writeFile(
-      join(rootDirectory, "src", "nested", "README.md"),
-      "",
-    );
+    await writeFile(join(rootDirectory, "src", "nested", "README.md"), "");
 
     const result = await scanDirectory(rootDirectory);
 
@@ -60,14 +46,7 @@ describe("scanDirectory", () => {
   });
 
   it("excludes default generated and dependency directories", async () => {
-    const ignoredDirectories = [
-      ".git",
-      "node_modules",
-      "bin",
-      "obj",
-      "dist",
-      "build",
-    ];
+    const ignoredDirectories = [".git", "node_modules", "bin", "obj", "dist", "build"];
 
     for (const directory of ignoredDirectories) {
       const ignoredPath = join(rootDirectory, directory);
@@ -89,10 +68,7 @@ describe("scanDirectory", () => {
 
   it("supports additional ignored directory names", async () => {
     await mkdir(join(rootDirectory, "vendor"));
-    await writeFile(
-      join(rootDirectory, "vendor", "dependency.txt"),
-      "",
-    );
+    await writeFile(join(rootDirectory, "vendor", "dependency.txt"), "");
 
     const result = await scanDirectory(rootDirectory, {
       ignoreDirectories: ["vendor"],
@@ -108,9 +84,7 @@ describe("scanDirectory", () => {
   });
 
   it("rejects a nonexistent root directory", async () => {
-    await expect(
-      scanDirectory(join(rootDirectory, "missing")),
-    ).rejects.toMatchObject({
+    await expect(scanDirectory(join(rootDirectory, "missing"))).rejects.toMatchObject({
       code: "SCAN_ROOT_NOT_FOUND",
     });
   });
@@ -138,9 +112,7 @@ describe("scanDirectory", () => {
 
     expect(after).toEqual(before);
     expect(
-      await import("node:fs/promises").then(({ readFile }) =>
-        readFile(filePath, "utf8"),
-      ),
+      await import("node:fs/promises").then(({ readFile }) => readFile(filePath, "utf8")),
     ).toBe('{"name":"fixture"}');
   });
 
