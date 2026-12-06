@@ -1,8 +1,0 @@
-{
-  "name": "golden-path-fixture",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "build": "echo fixture-build-script-must-not-run"
-  }
-}

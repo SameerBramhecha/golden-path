@@ -1,4 +1,4 @@
-import { GoldenPathError } from "../index.js";
+import { GoldenPathError } from "../errors.js";
 import type {
   ApplicationDetectionResult,
   ApplicationDetector,

@@ -1,7 +1,7 @@
 import { lstat, readdir } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
 
-import { GoldenPathError } from "../index.js";
+import { GoldenPathError } from "../errors.js";
 import type { DetectionContext, ScanEntry } from "./types.js";
 
 export const DEFAULT_IGNORED_DIRECTORIES = [
