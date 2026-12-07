@@ -1,0 +1,11 @@
+﻿<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>example</groupId>
+  <artifactId>maven-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>service-a</module>
+    <module>service-b</module>
+  </modules>
+</project>
