@@ -1,0 +1,5 @@
+﻿<project>
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>example</groupId><artifactId>maven-parent</artifactId><version>1.0.0</version></parent>
+  <artifactId>service-a</artifactId>
+</project>

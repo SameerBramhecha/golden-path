@@ -1,0 +1,2 @@
+﻿rootProject.name = 'sample-gradle-groovy'
+include ':app', ':library'
