@@ -1,0 +1,9 @@
+{
+  "name": "unrelated-node-project",
+  "dependencies": {
+    "express": "^5.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
