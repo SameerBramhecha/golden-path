@@ -1,0 +1,6 @@
+{
+  "name": 42,
+  "scripts": "not-an-object",
+  "engines": [],
+  "packageManager": 9
+}

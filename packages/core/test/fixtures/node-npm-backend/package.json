@@ -1,0 +1,13 @@
+{
+  "name": "node-npm-backend",
+  "version": "1.2.3",
+  "type": "module",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').writeFileSync('script-ran.txt','executed')\"",
+    "start": "node dist/server.js"
+  }
+}

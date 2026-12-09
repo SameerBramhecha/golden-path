@@ -3,3 +3,4 @@ export * from "./scanner.js";
 export * from "./registry.js";
 export * from "./java.js";
 export * from "./dotnet.js";
+export * from "./node.js";
