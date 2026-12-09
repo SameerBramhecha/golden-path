@@ -1,0 +1,7 @@
+{
+  "name": "node-bun-backend",
+  "packageManager": "bun@1.1.0",
+  "scripts": {
+    "start": "bun run server.ts"
+  }
+}
